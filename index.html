@@ -109,22 +109,67 @@ ul li:before{position:absolute;content:"";height:1px;width:10px;background:#7798
 .demohead,.base,address a{justify-content:space-between}
 h4{font-weight:600;font-size:21px;letter-spacing:-.025em}
 .demohead span,#timer,.date{font:400 14px Mono,monospace;color:#a9b7d2}
-.player{gap:18px;margin:26px 0;padding-bottom:26px;border-bottom:1px solid #29334a}
-#track{flex:1;display:flex;height:48px;align-items:center;gap:2px}
-#track i{height:var(--amp);flex:1;background:#52668d;border-radius:3px;transition:background .15s}
-#track i.lit{background:#7eb5ff}
-#run{background:#3265ef;border:none;color:white;width:46px;height:46px}
-#run:hover{background:#487bff;transform:scale(1.06)}
-.dialogue p{font-size:16px;line-height:1.45;margin-bottom:21px;transition:color .3s,transform .4s var(--ease);color:#c9d1e4}
-.dialogue b{display:block;font-size:13px;font-weight:600;color:#bcc6d9;margin-bottom:3px}
+.demo{min-width:0;align-self:center;scroll-margin-top:18px}
+.demohead{gap:12px;flex-wrap:wrap}
+.demohead span{font:400 13px Plex,sans-serif;color:#b6c5e2;white-space:nowrap}
+#call{width:100%;margin:14px 0}
+#call:not([controls]),.player[hidden]{display:none}
+.player{gap:17px;margin:21px 0 11px}
+#run{background:#3265ef;border:none;color:white;width:48px;height:48px;touch-action:manipulation}
+#run:hover{background:#487bff;transform:scale(1.04)}
+#run:active{transform:scale(.96)}
+#run svg{width:20px;height:20px}
+.clocks{display:grid;justify-items:end;font:400 13px/1.55 Mono,monospace;font-variant-numeric:tabular-nums}
+#timer{font:inherit;color:#f1f5ff}
+#total{color:#a7b5ce}
+.scrub{position:relative;flex:1;min-width:0;height:48px;display:grid;align-items:center}
+#track{display:flex;height:42px;align-items:center;gap:clamp(1px,.12vw,2px);position:relative}
+#track i{height:var(--amp);flex:1 1 0;min-width:0;background:#54698e;border-radius:3px}
+#track i.lit{background:#82b7ff}
+#track:after{content:"";position:absolute;left:var(--progress,0%);width:2px;height:100%;border-radius:2px;background:#d9edff;opacity:0}
+.scrub:focus-within #track:after,.scrub:hover #track:after{opacity:1}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.scrub:has(:focus-visible),.dialogue:focus-visible{outline:2px solid #90c6ff;outline-offset:4px;border-radius:5px}
+.caption{font-size:14px;line-height:1.45;color:#becde7;margin:0 0 16px}
+.dialogue{overflow-anchor:none;border-top:1px solid #29334a;scrollbar-color:#384866 transparent;scrollbar-width:thin;position:relative}
+.dialogue p{font-size:16px;line-height:1.4;padding:9px 6px 9px 0;transition:color .2s;color:#c9d1e4}
+.dialogue p:first-child{margin-top:8px}
+.dialogue b{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#c2ccdf;margin-bottom:2px}
 .dialogue p:nth-child(even) b{color:var(--blue)}
-.dialogue p.active{transform:translateX(6px);color:white}
-.dialogue p.active b{color:#84cdff}
-.book{gap:9px;border-top:1px solid #29334a;padding-top:21px;margin-top:26px;font-size:15px}
+.dialogue p.active{color:white}
+.dialogue p.active b{color:#91cbff}
+.dialogue p.active b:after{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+.demo.started .dialogue p:not(.active){color:#9daec9}
+.booking{border-top:1px solid #29334a;padding-top:16px;margin-top:14px;font-size:15px;min-height:41px}
+.pending{display:flex;justify-content:space-between;color:#aebcd3}
+.demo.confirmed .pending{display:none}
+.book{display:none;gap:9px}
+@media(min-width:801px){
+ .project .demo{align-self:start;position:sticky;top:calc(var(--bar) + 18px)}
+ .dialogue{max-height:clamp(205px,calc(100svh - 410px),700px);overflow-y:auto}
+ .caption{min-height:2.9em}
+}
+
+.demo.confirmed .book{display:flex;animation:rise .4s var(--ease)}
 .book strong{margin-left:auto}
 .book svg,.book strong{color:#65e2b7}
-.demo.running .book{visibility:hidden}
-.caption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:15px;min-height:3em}
+@media(max-width:800px){
+ .project .story{display:contents}
+ .project .technical{order:2}
+ .project .story h3{margin-bottom:-26px}
+ .project .story .job{margin:0 0 -25px}
+ .project .technical ul{margin-top:0}
+ .project .demo{order:1;margin-block:-12px}
+ .demohead{gap:4px 14px}
+ .demohead h4{font-size:20px}
+ .demo .dialogue{max-height:clamp(174px,37svh,305px);overflow-y:auto}
+ .dialogue p{font-size:15px;padding-right:9px}
+ .caption{min-height:2.9em;margin-bottom:6px}
+ .player{margin-top:16px}
+ .booking{font-size:14px;min-height:40px}
+}
+@media(max-width:480px){#track i:nth-child(even){display:none}}
+@media(scripting:none),print{.demo .dialogue{max-height:none;overflow:visible}.demo .book{display:flex}.demo .pending{display:none}}
 .stages{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;margin-top:72px}
 .stages li{padding:30px 20px 0 0;border-top:1px solid #3b4d70;position:relative;font-size:15px;color:var(--muted)}
 .stages li:before{content:"";width:10px;height:10px;background:#779fff;border-radius:50%;position:absolute;top:-6px;left:0;transition:box-shadow .4s}
@@ -176,10 +221,10 @@ address svg{color:var(--blue)}
 }
 @media(max-width:480px){
  .wrap{width:88.5%}.hero{padding-top:42px}.sound{margin-top:0}.actions{gap:24px}.bio{font-size:16px}.results dt{font-size:13px}.results>div+div{padding-left:16px}.results>div:nth-child(3){padding-left:0}
- .results dd{font-size:35px}.section-head h2{font-size:34px}.demo{padding:21px}.player{gap:12px}
- .base{flex-direction:column-reverse;gap:16px}.caption{min-height:4.5em}
+ .results dd{font-size:35px}.section-head h2{font-size:34px}.demo{padding:20px}.player{gap:12px}
+ .base{flex-direction:column-reverse;gap:16px}
 }
-@media(max-width:360px){.button{padding:15px 10px;gap:7px;font-size:14px}.actions{gap:14px}.social{gap:5px;font-size:14px}.role{font-size:21px}.demo{padding:16px}.results dt{font-size:12px}.demohead span{font-size:12px}}
+@media(max-width:360px){.button{padding:15px 10px;gap:7px;font-size:14px}.actions{gap:14px}.social{gap:5px;font-size:14px}.role{font-size:21px}.demo{padding:16px}.results dt{font-size:12px}.demohead span{font-size:12px}.demohead h4{font-size:19px}.player{gap:9px}}
 @keyframes rise{from{transform:translateY(16px);opacity:.25}to{opacity:1;transform:translateY(0)}}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:no-preference){
@@ -254,6 +299,7 @@ address svg{color:var(--blue)}
   <h3>ForgeFlow</h3>
   <p class="job">AI Voice &amp; SMS Receptionist for HVAC Businesses</p>
   <p>I designed and developed ForgeFlow to solve a common problem in the HVAC industry. Contractors frequently miss potential customers while working on jobs or outside business hours. ForgeFlow automates the entire customer interaction, from the initial phone call to a confirmed appointment, operating 24/7.</p>
+  <div class="technical">
   <ul>
   <li><strong>Conversational AI</strong> — Developed a natural sounding AI voice agent capable of understanding customer needs, qualifying service requests and handling incoming calls.</li>
   <li><strong>Intelligent Scheduling</strong> — Integrated Google Calendar to check real-time availability, book appointments, reschedule visits and process cancellations.</li>
@@ -265,17 +311,28 @@ address svg{color:var(--blue)}
   <p class="tools">Vapi.ai · n8n · ElevenLabs · Twilio SMS · Google Calendar · MCP Servers · Webhooks &amp; APIs</p>
   <a class="link" href="https://forgeflowtech.netlify.app/" target="_blank" rel="noopener">Explore ForgeFlow <svg><use href="#arrow"/></svg></a>
   </div>
-  <div class="demo" role="group" aria-label="ForgeFlow simulated call">
-   <div class="demohead"><h4>Inbound call</h4><span>Simulation</span></div>
-   <div class="player"><button id="run" aria-label="Play call walkthrough"><svg><use href="#play"/></svg></button><div id="track" aria-hidden="true"></div><output id="timer" aria-live="off">0:00</output></div>
-   <div class="dialogue">
-    <p><b>Caller</b>“My AC just quit and it’s 94 out.”</p>
-    <p><b>ForgeFlow agent</b>“I can get a tech out today. What’s the address?”</p>
-    <p><b>Caller</b>“412 Maple. Afternoon works.”</p>
-    <p><b>ForgeFlow agent</b>“You’re booked for 2:15 pm. Texting confirmation now.”</p>
+  </div>
+  <div class="demo" id="voice-demo" role="group" aria-label="ForgeFlow simulated call">
+   <div class="demohead"><h4>Interactive voice demo</h4><span>Simulated call</span></div>
+   <audio id="call" preload="none" src="./forgeflow-call.mp3" controls aria-label="ForgeFlow simulated call"></audio>
+   <div class="player" hidden>
+    <button type="button" id="run" aria-label="Play voice demo"><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <div class="scrub">
+     <div id="track" aria-hidden="true"></div>
+     <input id="seek" type="range" min="0" max="25.735" value="0" step="0.05" aria-label="Seek through call">
+    </div>
+    <span class="clocks"><output id="timer" aria-live="off">0:00</output><span id="total">0:26</span></span>
    </div>
-   <div class="book"><svg><use href="#check"/></svg><span>Today at 2:15 PM</span> <strong>Booked</strong></div>
-   <p class="caption" aria-live="polite">Play the text walkthrough to follow each step.</p>
+   <p class="caption" role="status">Press play to hear a simulated HVAC booking.</p>
+   <div class="dialogue" role="region" aria-label="Call transcript" tabindex="0">
+    <p data-at="0.115"><b>Caller</b>“Hey, my AC just stopped working, and it’s 94 degrees outside. Can you get someone out here today?”</p>
+    <p data-at="6.296"><b>ForgeFlow</b>“Absolutely, I can help with that. What’s the address where you need service?”</p>
+    <p data-at="10.151"><b>Caller</b>“It’s 412 Maple Street. Anytime this afternoon would work.”</p>
+    <p data-at="14.058"><b>ForgeFlow</b>“Perfect. I have a technician available today at 2:15. Would that work for you?”</p>
+    <p data-at="18.744"><b>Caller</b>“Yeah, that’d be great.”</p>
+    <p data-at="20.028"><b>ForgeFlow</b>“You’re all set! I’ve scheduled your appointment and sent a confirmation text. We’ll see you this afternoon.”</p>
+   </div>
+   <div class="booking"><div class="pending"><span>Service visit</span><span>Pending</span></div><div class="book"><svg aria-hidden="true"><use href="#check"/></svg><span>Today at 2:15 PM</span> <strong>Booked</strong></div></div>
   </div>
  </div>
  <ol class="stages">
@@ -485,51 +542,105 @@ if('IntersectionObserver' in window){
  resize();
 })();
 
-// The walkthrough is local and silent. No calls, recordings or microphone access.
+// Prerecorded simulation. The media clock drives the transcript and timeline.
 (()=>{
- const run=$('#run'),track=$('#track'),timer=$('#timer'),demo=$('.demo'),caption=$('.caption');
- const lines=all('.dialogue p'),steps=all('.stages li'),length=15;
- const states=[
-  [0,0,0,'The agent answers in under a second.'],
-  [2.8,1,1,'The agent asks for the service address.'],
-  [6,2,1,'The caller gives the address and a preferred time.'],
-  [8,2,2,'The MCP server checks customer data and openings.'],
-  [10,3,3,'The slot is booked and the confirmation text goes out.'],
-  [13,3,4,'The CRM updates and follow-up begins.']
- ];
- const bars=Array.from({length:68},(_,i)=>{
-  const b=document.createElement('i');
-  b.style.setProperty('--amp',Math.round(9+87*Math.abs(Math.cos(i*.46)*Math.sin(i*1.9)*Math.sin(i*.17)))+'%');track.append(b);return b;
+ const audio=$('#call'),run=$('#run'),track=$('#track'),seek=$('#seek'),timer=$('#timer');
+ const demo=$('.demo'),caption=$('.caption'),dialogue=$('.dialogue');
+ const lines=all('.dialogue p'),steps=all('.stages li');
+ const samples=[71,100,84,54,63,70,69,45,77,64,58,64,73,6,83,79,78,59,55,70,87,64,76,74,42,58,79,82,91,69,35,38,80,87,70,52,55,88,79,66,78,60,36,10,86,27,94,79,90,88,78,77,69,37,40,93,63,28,76,81,68,18,88,80,42,81,89,84,69,77,66,82,49,21,66,87,84,70,33,6];
+ const bars=samples.map(amp=>{
+   const bar=document.createElement('i');
+   bar.style.setProperty('--amp',amp+'%');
+   track.append(bar);
+   return bar;
  });
- let active=false,elapsed=0,base=0,interval,last=-1;
- function button(){
-  run.setAttribute('aria-label',active?'Pause call walkthrough':elapsed>=length?'Replay call walkthrough':elapsed?'Resume call walkthrough':'Play call walkthrough');
-  run.title=run.getAttribute('aria-label');
-  run.querySelector('use').setAttribute('href',active?'#pause':'#play');
+ const cues=[
+   [0,0,'The caller needs an AC repair today.'],
+   [6.296,1,'ForgeFlow asks for the service address.'],
+   [10.151,1,'The caller requests an afternoon visit.'],
+   [14.058,2,'ForgeFlow offers an opening at 2:15 PM.'],
+   [18.744,3,'The caller accepts the appointment.'],
+   [20.028,3,'ForgeFlow confirms the visit by text.'],
+   [23.86,4,'The booking syncs to the CRM.']
+ ];
+ const idle=caption.textContent;
+ let duration=Number(seek.max),index=-1,stage=-1,filled=0,frame=0,started=false,failed=false;
+ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const label=()=>{
+   const name=failed?'Retry voice demo':audio.ended?'Replay voice demo':!audio.paused?'Pause voice demo':audio.currentTime>0?'Resume voice demo':'Play voice demo';
+   run.setAttribute('aria-label',name);
+   run.title=name;
+   run.querySelector('use').setAttribute('href',audio.paused||audio.ended||failed?'#play':'#pause');
+ };
+ function follow(line){
+   if(dialogue.scrollHeight<=dialogue.clientHeight)return;
+   const top=Math.max(0,line.offsetTop-(dialogue.clientHeight-line.offsetHeight)*.45);
+   dialogue.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
  }
- function tick(){
-  elapsed=Math.min(length,(performance.now()-base)/1000);
-  timer.textContent='0:'+String(Math.floor(elapsed)).padStart(2,'0');
-  bars.forEach((el,i)=>el.classList.toggle('lit',i/bars.length<elapsed/length));
-  let idx=states.reduce((n,s,i)=>elapsed>=s[0]?i:n,0);
-  if(last!==idx){
-   last=idx;const [,l,s,msg]=states[idx];
-   lines.forEach((el,i)=>el.classList.toggle('active',i===l));
-   steps.forEach((el,i)=>el.classList.toggle('active',i===s));
-   demo.classList.toggle('running',s<3);caption.textContent=msg;
-  }
-  if(elapsed>=length){
-   clearInterval(interval);active=false;button();
-   caption.textContent='Job booked for 2:15 PM. CRM updated. Replay the walkthrough.';
-   [...lines,...steps].forEach(el=>el.classList.remove('active'));last=-1;
-  }
+ function render(){
+   const time=Math.min(duration,audio.currentTime||0),done=audio.ended,progress=done?1:time/duration;
+   const next=Math.round(progress*bars.length);
+   while(filled<next)bars[filled++].classList.add('lit');
+   while(filled>next)bars[--filled].classList.remove('lit');
+   track.style.setProperty('--progress',(progress*100)+'%');
+   seek.value=String(time);
+   const stamp=clock(done?Math.ceil(duration):time);
+   if(timer.textContent!==stamp)timer.textContent=stamp;
+   seek.setAttribute('aria-valuetext',stamp+' of '+clock(Math.ceil(duration)));
+   const n=started&&!done?lines.reduce((prev,line,i)=>time>=Number(line.dataset.at)?i:prev,0):-1;
+   const k=started&&!done?cues.reduce((prev,c,i)=>time>=c[0]?i:prev,0):-1;
+   if(index!==n){
+     index=n;
+     lines.forEach((line,i)=>line.classList.toggle('active',i===n));
+     if(n!==-1)follow(lines[n]);
+   }
+   if(k!==stage){
+     stage=k;
+     steps.forEach((li,i)=>li.classList.toggle('active',k>=0&&i===cues[k][1]));
+   }
+   const text=failed?'Audio couldn’t load. Tap play to retry or read the transcript.':done?'Call complete. Press play to listen again.':k<0?idle:cues[k][2];
+   if(caption.textContent!==text)caption.textContent=text;
+   demo.classList.toggle('started',started&&!done);
+   demo.classList.toggle('confirmed',started&&time>=20.65&&!failed);
+ }
+ function loop(){
+   frame=0;
+   render();
+   if(!audio.paused&&!audio.ended&&!failed)frame=requestAnimationFrame(loop);
+ }
+ function sync(){label();render()}
+ function error(){
+   failed=true;started=false;audio.pause();sync();
  }
  run.onclick=()=>{
-  if(active){clearInterval(interval);active=false;button();return}
-  if(elapsed>=length)elapsed=0;
-  active=true;base=performance.now()-elapsed*1000;button();tick();interval=setInterval(tick,80);
+   if(!audio.paused&&!audio.ended&&!failed){audio.pause();return}
+   if(failed){failed=false;audio.load()}
+   if(audio.ended||audio.currentTime>=duration-.01)audio.currentTime=0;
+   const attempt=audio.play();
+   if(attempt)attempt.catch(e=>{if(e.name!=='AbortError')error()});
  };
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)run.click()});
+ seek.addEventListener('input',()=>{
+   if(failed)return;
+   started=true;
+   audio.currentTime=Number(seek.value);
+   sync();
+ });
+ audio.addEventListener('loadedmetadata',()=>{
+   if(Number.isFinite(audio.duration)&&audio.duration>0){
+     duration=audio.duration;seek.max=String(duration);
+     $('#total').textContent=clock(Math.ceil(duration));sync();
+   }
+ });
+ audio.addEventListener('play',label);
+ audio.addEventListener('playing',()=>{
+   started=true;failed=false;sync();if(!frame)frame=requestAnimationFrame(loop);
+ });
+ for(const event of ['pause','ended','seeked','timeupdate'])audio.addEventListener(event,sync);
+ audio.addEventListener('error',error);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused)audio.pause()});
+ audio.controls=false;
+ $('.player').hidden=false;
+ sync();
 })();
 
 </script>
