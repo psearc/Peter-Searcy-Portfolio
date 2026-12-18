@@ -108,7 +108,7 @@ ul li:before{position:absolute;content:"";height:1px;width:10px;background:#7798
 .demo{background:linear-gradient(145deg,#101b32,#0a0e19 70%);border:1px solid #2a3958;border-radius:16px;padding:clamp(24px,2.8vw,44px)}
 .demohead,.base,address a{justify-content:space-between}
 h4{font-weight:600;font-size:21px;letter-spacing:-.025em}
-.demohead span,#timer,.date{font:400 14px Mono,monospace;color:#a9b7d2}
+.demohead span,.date{font:400 14px Mono,monospace;color:#a9b7d2}
 .demo{min-width:0;align-self:center;scroll-margin-top:18px}
 .demohead{gap:12px;flex-wrap:wrap}
 .demohead span{font:400 13px Plex,sans-serif;color:#b6c5e2;white-space:nowrap}
@@ -119,9 +119,7 @@ h4{font-weight:600;font-size:21px;letter-spacing:-.025em}
 #run:hover{background:#487bff;transform:scale(1.04)}
 #run:active{transform:scale(.96)}
 #run svg{width:20px;height:20px}
-.clocks{display:grid;justify-items:end;font:400 13px/1.55 Mono,monospace;font-variant-numeric:tabular-nums}
-#timer{font:inherit;color:#f1f5ff}
-#total{color:#a7b5ce}
+#timer{font:400 13px/1.55 Mono,monospace;font-variant-numeric:tabular-nums;color:#f1f5ff}
 .scrub{position:relative;flex:1;min-width:0;height:48px;display:grid;align-items:center}
 #track{display:flex;height:42px;align-items:center;gap:clamp(1px,.12vw,2px);position:relative}
 #track i{height:var(--amp);flex:1 1 0;min-width:0;background:#54698e;border-radius:3px}
@@ -321,7 +319,7 @@ address svg{color:var(--blue)}
      <div id="track" aria-hidden="true"></div>
      <input id="seek" type="range" min="0" max="25.735" value="0" step="0.05" aria-label="Seek through call">
     </div>
-    <span class="clocks"><output id="timer" aria-live="off">0:00</output><span id="total">0:26</span></span>
+    <output id="timer" aria-live="off">0:00</output>
    </div>
    <p class="caption" role="status">Press play to hear a simulated HVAC booking.</p>
    <div class="dialogue" role="region" aria-label="Call transcript" tabindex="0">
@@ -627,8 +625,7 @@ if('IntersectionObserver' in window){
  });
  audio.addEventListener('loadedmetadata',()=>{
    if(Number.isFinite(audio.duration)&&audio.duration>0){
-     duration=audio.duration;seek.max=String(duration);
-     $('#total').textContent=clock(Math.ceil(duration));sync();
+     duration=audio.duration;seek.max=String(duration);sync();
    }
  });
  audio.addEventListener('play',label);
