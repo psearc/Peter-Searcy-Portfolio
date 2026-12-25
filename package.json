@@ -1,0 +1,1 @@
+{"name":"peter-searcy-portfolio","private":true,"scripts":{"social":"node scripts/share-image.cjs"},"devDependencies":{"@napi-rs/canvas":"^0.1.80"}}

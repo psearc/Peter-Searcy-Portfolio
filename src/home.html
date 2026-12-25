@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060910">
+@META@
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23060910'/%3E%3Cpath d='M8 24v1m8-10v18m8-25v32m8-22v12m8-6v1' stroke='%236f9eff' stroke-linecap='round' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="mark" viewBox="0 0 65 36">
+<path fill="currentColor" stroke="none" d="M2 34 8 2h17c15 0 10 21-2 21H11L9 34zm11-18h10c4 0 6-7 1-7h-10Z" fill-rule="evenodd"/>
+<path fill="currentColor" stroke="none" d="M60 2 55 9H42c-3 0-4 4-1 5l10 2c11 2 6 18-5 18H23l5-7h18c4 0 5-4 2-5l-10-2c-10-2-6-18 5-18Z"/>
+<circle fill="#6298ff" stroke="none" cx="61" cy="30.5" r="3.5"/>
+</symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap bar">
+ <a href="#top" class="brand" aria-label="Peter Searcy home"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+ <nav id="nav" aria-label="Main">@NAV@</nav>
+ <a class="touch" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
+ <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+ </div>
+ <div id="progress"></div>
+</header>
+<main id="main">
+<section aria-label="Introduction" class="intro">
+<div class="wrap hero">
+ <div class="copy">
+ <h1>Peter Searcy<span>.</span></h1>
+ <p class="role">AI Automation &amp; Digital Marketing Specialist</p>
+ <p class="bio">I build <strong>AI agents, workflow automations and connected business systems</strong> with tools like n8n, Claude Code and Vapi. My digital marketing background helps me turn real business problems into practical, testable workflows.</p>
+ <div class="actions">
+ <a class="button" href="#work">Explore projects <svg><use href="#down"/></svg></a>
+ <a class="social" href="https://linkedin.com/in/peter-searcy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M5 9h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6M10 9v10h3v-5.3c0-3 4-3.2 4 0V19h3v-6c0-5-5-5-7-2.7V9z"/></svg>LinkedIn <svg><use href="#arrow"/></svg></a>
+ </div>
+ <p class="available">Open to junior AI automation &amp; implementation roles · Remote</p>
+ </div>
+ <div class="sound">
+ <canvas id="wave" aria-hidden="true"></canvas>
+ </div>
+</div>
+
+</section>
+<section id="work" class="wrap block">
+ <div class="section-head"><h2>Systems I build</h2><div class="rule"></div></div>
+ <p class="section-intro">Voice AI, agent collaboration and workflows built around real business problems. Explore the system design, the implementation and what each project demonstrates.</p>
+ <div class="project">
+  <div class="story">
+  <h3>ForgeFlow</h3>
+  <p class="job">AI Voice &amp; SMS Receptionist for HVAC Businesses</p>
+  <p>I designed ForgeFlow to connect an HVAC service call with qualification, scheduling and follow-up. Listen to the simulated conversation, then explore the architecture and integration design.</p>
+  <div class="technical">
+  <details class="project-details"><summary>Explore the integration design <svg aria-hidden="true"><use href="#down"/></svg></summary>
+  <ul>
+  <li><strong>Conversational AI</strong>. Developed a natural sounding AI voice agent capable of understanding customer needs, qualifying service requests and handling incoming calls.</li>
+  <li><strong>Intelligent Scheduling</strong>. Integrated Google Calendar to check real-time availability, book appointments, reschedule visits and process cancellations.</li>
+  <li><strong>Emergency Detection</strong>. Implemented logic to identify urgent HVAC situations and immediately notify the appropriate technician.</li>
+  <li><strong>SMS Automation</strong>. Automated appointment confirmations, scheduling updates and customer follow-ups.</li>
+  <li><strong>CRM Integration</strong>. Connected customer records, call details and booking information through APIs, webhooks and custom MCP servers.</li>
+  </ul>
+  </details>
+  <h4 class="stack">Technology stack</h4>
+  <p class="tools">Vapi.ai · n8n · ElevenLabs · Twilio SMS · Google Calendar · MCP Servers · Webhooks &amp; APIs</p>
+  <a class="link" href="./projects/forgeflow/">Read the ForgeFlow case study <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="link secondary-link" href="https://forgeflowtech.netlify.app/" target="_blank" rel="noopener">Explore ForgeFlow <svg><use href="#arrow"/></svg></a>
+  </div>
+  </div>
+  <div class="demo" id="voice-demo" role="group" aria-label="ForgeFlow simulated call">
+   <div class="demohead"><h4>Interactive voice demo</h4><span>Prerecorded simulation</span></div>
+   <audio id="call" preload="none" src="./forgeflow-call.mp3" controls aria-label="ForgeFlow simulated call"></audio>
+   <div class="player" hidden>
+    <button type="button" id="run" aria-label="Play voice demo"><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <div class="scrub">
+     <div id="track" aria-hidden="true"></div>
+     <input id="seek" type="range" min="0" max="25.735" value="0" step="0.05" aria-label="Seek through call">
+    </div>
+    <output id="timer" aria-live="off">0:00</output>
+   </div>
+   <p class="caption" role="status">Press play to hear a simulated HVAC booking. No live call or booking is made.</p>
+   <div class="dialogue" role="region" aria-label="Call transcript" tabindex="0">
+    <p data-at="0.115"><b>Caller</b>“Hey, my AC just stopped working, and it’s 94 degrees outside. Can you get someone out here today?”</p>
+    <p data-at="6.296"><b>ForgeFlow</b>“Absolutely, I can help with that. What’s the address where you need service?”</p>
+    <p data-at="10.151"><b>Caller</b>“It’s 412 Maple Street. Anytime this afternoon would work.”</p>
+    <p data-at="14.058"><b>ForgeFlow</b>“Perfect. I have a technician available today at 2:15. Would that work for you?”</p>
+    <p data-at="18.744"><b>Caller</b>“Yeah, that’d be great.”</p>
+    <p data-at="20.028"><b>ForgeFlow</b>“You’re all set! I’ve scheduled your appointment and sent a confirmation text. We’ll see you this afternoon.”</p>
+   </div>
+   <div class="booking"><div class="pending"><span>Service visit</span><span>Pending</span></div><div class="book"><svg aria-hidden="true"><use href="#check"/></svg><span>Today at 2:15 PM</span> <strong>Simulated booking</strong></div></div>
+  </div>
+ </div>
+ <ol class="stages">
+ <li><h4>Answer</h4>The voice agent receives the service request.</li>
+ <li><h4>Qualify</h4>The conversation gathers service details and urgency.</li>
+ <li><h4>Check openings</h4>Connected tools look up calendar availability.</li>
+ <li><h4>Book the job</h4>The intended workflow confirms the visit and sends an SMS.</li>
+ <li><h4>Sync the CRM</h4>The intended workflow records the booking and next steps.</li>
+ </ol>
+ <p class="workflow-caption">The stages illustrate the intended workflow. This public demonstration plays prerecorded audio.</p>
+ @PROJECTS@
+</section>
+<section class="wrap block" id="experience">
+ <div class="section-head"><h2>Experience</h2><div class="rule"></div></div>
+ <p class="section-intro">Seven years in digital marketing and lead generation inform how I design business workflows. These are reported outcomes from that marketing work.</p>
+<dl class="results" aria-label="Reported marketing career highlights">
+ <div><dt>Client revenue generated<br>in 8 months</dt><dd>$80K</dd></div>
+ <div><dt>More leads<br>in 90 days</dt><dd>+25%</dd></div>
+ <div><dt>Appointments booked<br>per month, per client</dt><dd>10+</dd></div>
+ <div><dt>In digital marketing<br>and lead generation</dt><dd>7 <span>yrs</span></dd></div>
+</dl>
+ <article>
+ <div><h3>AI Automation &amp; Digital Marketing Consultant</h3><p class="job">Self-Employed · Contractor</p><p class="date">2023 – Present · Remote</p></div>
+ <div><p>I work with businesses on a contract basis, building AI workflows and integrations alongside customer acquisition systems. My work spans implementation, testing, campaign analysis and ongoing client reporting.</p>
+ <ul><li>Design and develop custom AI agents and automated workflows using ChatGPT, Claude, Make.com, Zapier, n8n, Vapi.ai and ElevenLabs.</li>
+ <li>Manage paid advertising campaigns, audience targeting, creative development, copywriting and performance optimization.</li>
+ <li>Develop AI chatbots, voice agents, lead qualification systems and automated follow-up sequences.</li>
+ <li>Integrate AI solutions with CRMs, websites and communication platforms through APIs, webhooks and MCP servers.</li>
+ <li>Manage client relationships, monthly reporting, performance analysis and ongoing marketing strategy.</li></ul>
+ <p class="outcome"><strong>10+</strong> qualified appointments booked per month, per client</p></div>
+ </article>
+ <article>
+ <div><h3>Lilley Media</h3><p class="job">Digital Marketing Specialist → Manager</p><p class="date">2019 – 2023 · Remote</p></div>
+ <div><p>I spent four years working remotely, managing Meta advertising campaigns for residential real estate agents nationwide.</p>
+ <ul><li>Managed ad copy, creative development, targeting and campaign optimization across a national client base.</li>
+ <li>Earned a promotion to Manager, taking ownership of retainer accounts and closing new inbound business.</li>
+ <li>Conducted monthly performance reporting and strategy calls, developing lasting client relationships that continued beyond my employment.</li></ul>
+ <p class="outcome"><strong>+25%</strong> more qualified leads within 90 days</p></div>
+ </article>
+ <article>
+ <div><h3>First Financial</h3><p class="job">Marketing Intern</p><p class="date">2018</p></div>
+ <div><p>Supported B2B customer acquisition for a business financing company, contributing across prospect research, email marketing, lead nurturing and campaign analysis.</p>
+ <ul><li>Built targeted prospect lists of small businesses for project and equipment financing outreach.</li>
+ <li>Created email marketing campaigns and funnels to introduce financing services and move prospects toward sales conversations.</li>
+ <li>Managed prospect records and follow-up activity in GoHighLevel CRM, keeping leads organized throughout the outreach process.</li>
+ <li>Conducted follow-ups to maintain engagement and support the sales team’s pipeline.</li>
+ <li>Tracked campaign performance to assess outreach effectiveness and identify opportunities to improve messaging and follow-up.</li></ul>
+ <p class="outcome"><strong>B2B</strong><span>Prospecting · email funnels · CRM management · campaign reporting</span></p></div>
+ </article>
+</section>
+<section class="wrap block" id="skills"><div class="section-head"><h2>Technical skills</h2><div class="rule"></div></div><dl class="skills"><div><dt>AI &amp; LLM technologies</dt><dd>ChatGPT · Claude · Gemini · DeepSeek · Prompt engineering<a class="skill-project" href="./projects/multi-agent-system/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Agents &amp; orchestration</dt><dd>OpenClaw · Hermes Agent · AI agents · Task handoffs · Human approval<a class="skill-project" href="./projects/multi-agent-system/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Workflow automation</dt><dd>n8n · Make.com · Zapier · Conditional workflows<a class="skill-project" href="./projects/job-search/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>APIs &amp; integrations</dt><dd>APIs · Webhooks · MCP servers · CRM integrations<a class="skill-project" href="./projects/forgeflow/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Conversational AI</dt><dd>Vapi · ElevenLabs · AI chatbots · Voice agents · Twilio SMS<a class="skill-project" href="./projects/forgeflow/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>AI-assisted development</dt><dd>Claude Code · AI-assisted building, debugging and testing<a class="skill-project" href="./projects/multi-agent-system/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Local AI infrastructure</dt><dd>Ollama · Local language models · Mac Mini M4<a class="skill-project" href="./projects/multi-agent-system/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>CRM &amp; business systems</dt><dd>Follow Up Boss · GoHighLevel · Google Calendar · Shared Google Drive workspaces<a class="skill-project" href="./projects/lead-generation-crm/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Digital marketing &amp; analytics</dt><dd>Meta &amp; Google Ads · Lead generation · Funnels &amp; landing pages · Email / SMS automation · SEO &amp; organic growth · Client reporting<a class="skill-project" href="./projects/lead-generation-crm/">See project context <svg aria-hidden="true"><use href="#arrow"/></svg></a></dd></div><div><dt>Generative media</dt><dd>MidJourney · VEO · Runway · Pika · Leonardo · DALL·E · Nano Banana Pro</dd></div><div><dt>Remote collaboration</dt><dd>Six years working remotely, communicating with clients, collaborating asynchronously and taking ownership of results.</dd></div></dl></section>
+@CERTIFICATIONS@
+</main>
+<footer id="contact">
+<div class="wrap">
+ <div class="end"><div><h2>Let’s build smarter systems together<span>.</span></h2>
+ <p class="closing">I’m looking for a full-time remote role where I can build, test and improve AI workflows with a team. My focus is junior AI automation, AI implementation and practical business integrations, with a foundation in digital marketing.</p>
+ <p class="available">Available for full-time remote opportunities</p></div>
+ <address>
+ <a href="mailto:petersearcy7@gmail.com">petersearcy7@gmail.com <svg><use href="#arrow"/></svg></a>
+ <a href="https://linkedin.com/in/peter-searcy" target="_blank" rel="noopener">linkedin.com/in/peter-searcy <svg><use href="#arrow"/></svg></a>
+ <a href="https://github.com/psearc" target="_blank" rel="noopener">github.com/psearc <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a href="tel:+16094815717">(609) 481-5717 <svg><use href="#arrow"/></svg></a>
+ </address></div>
+ <div class="base"><span>New Jersey · Eastern Time · Authorized to work in the US</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></div>
+</div>
+</footer>
+<script src="./assets/site.js" defer></script>
+</body>
+</html>
