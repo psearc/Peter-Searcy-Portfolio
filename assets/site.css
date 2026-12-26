@@ -319,3 +319,25 @@ address svg{color:var(--blue)}
 @media(scripting:none){.bar nav{display:flex;position:static;transform:none;flex-wrap:wrap;width:auto;padding:10px 0;box-shadow:none;background:transparent;font-size:13px;gap:10px}.bar{height:auto;min-height:var(--bar);flex-wrap:wrap;gap:12px;padding-block:12px}.bar .touch{margin-left:0}.menu{display:none}}
 @media print{.case-toc,.case-actions,.back-link,.related{display:none}.case-body{display:block}.case-intro{padding:0}.case-intro h1{font-size:34px}.case-content section{margin-bottom:25px}.case-content p{font-size:12px}.architecture{break-inside:avoid}.case-page footer{display:none}}
 .authentic-evidence{margin:0 0 35px}.authentic-evidence img{width:100%;height:auto;border-radius:12px}.authentic-evidence figcaption{font-size:14px;color:var(--muted);margin-top:12px}.credential-badge{width:72px;height:72px;object-fit:contain;display:block;margin-bottom:12px}
+
+/* Compact skills: core capabilities first, supporting tools on demand. */
+#skills .section-head{margin-bottom:32px}
+.toolkit{border-block:1px solid var(--line)}
+.toolkit-core{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.toolkit-core>div{padding:27px 0}
+.toolkit-core>div:nth-child(n+3){border-top:1px solid var(--line)}
+.toolkit-core dt{font:500 18px/1.35 Space,sans-serif;color:var(--blue);margin-bottom:12px;letter-spacing:-.02em}
+.toolkit-core dd{font:500 clamp(18px,1.65vw,23px)/1.55 Space,sans-serif;letter-spacing:-.02em}
+.toolkit-core dd span{color:#56647d;padding-inline:5px}
+.toolkit-core dd.toolkit-note{font:400 15px/1.5 Plex,sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
+.toolkit-more{border-top:1px solid var(--line)}
+.toolkit-more summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0;font:500 15px/1.5 Plex,sans-serif;cursor:pointer;list-style:none;color:var(--muted)}
+.toolkit-more summary::-webkit-details-marker{display:none}
+.toolkit-more summary:hover{color:var(--fg)}
+.toolkit-more summary:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+.toolkit-more summary span{font:400 24px/1 Mono,monospace;color:var(--blue);transition:transform .2s}
+.toolkit-more[open] summary span{transform:rotate(45deg)}
+.toolkit-more dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;padding:8px 0 28px}
+.toolkit-more dt{font:500 15px/1.4 Space,sans-serif;margin-bottom:5px}
+.toolkit-more dd{font:400 15px/1.65 Plex,sans-serif;color:var(--muted);letter-spacing:0}
+@media(max-width:600px){.toolkit-core{grid-template-columns:1fr;gap:0}.toolkit-core>div{padding:20px 0}.toolkit-core>div+div{border-top:1px solid var(--line)}.toolkit-core dt{font-size:16px;margin-bottom:6px}.toolkit-core dd{font-size:19px}.toolkit-more dl{grid-template-columns:1fr;gap:20px}.toolkit-core dd span{padding-inline:2px}}
