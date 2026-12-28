@@ -27,7 +27,12 @@ def diagram(p,mini=False):
  return '<figure class="architecture"><figcaption><strong>System architecture</strong><span>'+E(p['architectureNote'])+'</span></figcaption><ol class="architecture-flow">'+''.join('<li><strong>'+E(a)+'</strong><span>'+E(b)+'</span></li>' for a,b in nodes)+'</ol><p class="architecture-branch">'+E(p['branch'])+'</p></figure>'
 
 def cards():
- return '<div class="project-collection">'+''.join('<a class="project-card" href="./projects/'+p['slug']+'/"><div class="card-copy"><p class="project-status">'+E(p['status'])+'</p><h3>'+E(p['title'])+'</h3><p>'+E(p['summary'])+'</p></div>'+diagram(p,True)+'<span class="card-link">Read the case study <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>' for p in projects[1:])+'</div>'
+ items=[
+  ('AI agent workspace','I organize specialized AI agents around shared notes, clear responsibilities and human-reviewed handoffs.','OpenClaw · Hermes · Shared workspaces'),
+  ('Job research assistant','I built an assisted workflow to shortlist relevant jobs and check application history for duplicates. Daily scheduling is currently paused.','AI research · Application tracking'),
+  ('Lead generation & CRM','I manage campaigns, organize prospect records and track follow-ups and performance for client work.','Meta Ads · Follow Up Boss · Reporting')
+ ]
+ return '<div class="project-summaries" aria-label="More project work">'+''.join('<div class="project-summary"><h3>'+E(title)+'</h3><p>'+E(description)+'</p><p class="summary-tools">'+E(stack)+'</p></div>' for title,description,stack in items)+'</div>'
 
 def certs():
  if not credentials:return ''
