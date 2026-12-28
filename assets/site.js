@@ -150,7 +150,7 @@ if('IntersectionObserver' in window){
  const audio=$('#call');if(!audio)return;const run=$('#run'),track=$('#track'),seek=$('#seek'),timer=$('#timer');
  const demo=$('.demo'),caption=$('.caption'),dialogue=$('.dialogue');
  const lines=all('.dialogue p'),steps=all('.stages li');
- const samples=[71,100,84,54,63,70,69,45,77,64,58,64,73,6,83,79,78,59,55,70,87,64,76,74,42,58,79,82,91,69,35,38,80,87,70,52,55,88,79,66,78,60,36,10,86,27,94,79,90,88,78,77,69,37,40,93,63,28,76,81,68,18,88,80,42,81,89,84,69,77,66,82,49,21,66,87,84,70,33,6];
+ const samples=[43,81,64,48,57,49,51,74,65,70,39,8,5,82,62,65,49,24,33,79,83,54,42,5,64,100,60,88,62,14,5,88,33,96,69,76,36,9,6,90,77,84,57,5,69,50,41,68,69,77,90,46,50,64,66,57,58,5,57,68,53,64,64,5,75,80,59,69,64,59,74,55,62,29,21,43,64,43,29,5];
  const bars=samples.map(amp=>{
    const bar=document.createElement('i');
    bar.style.setProperty('--amp',amp+'%');
@@ -159,12 +159,12 @@ if('IntersectionObserver' in window){
  });
  const cues=[
    [0,0,'The caller needs an AC repair today.'],
-   [6.296,1,'ForgeFlow asks for the service address.'],
-   [10.151,1,'The caller requests an afternoon visit.'],
-   [14.058,2,'ForgeFlow offers an opening at 2:15 PM.'],
-   [18.744,3,'The caller accepts the appointment.'],
-   [20.028,3,'ForgeFlow confirms the visit by text.'],
-   [23.86,4,'The simulated workflow reaches the CRM step.']
+   [6.16,1,'ForgeFlow asks for the service address.'],
+   [10.25,1,'The caller requests an afternoon visit.'],
+   [14.75,2,'ForgeFlow offers an opening at 2:15 PM.'],
+   [19.33,3,'The caller accepts the appointment.'],
+   [21.44,3,'ForgeFlow confirms the visit by text.'],
+   [25.04,4,'The simulated workflow reaches the CRM step.']
  ];
  const idle=caption.textContent;
  let duration=Number(seek.max),index=-1,stage=-1,filled=0,frame=0,started=false,failed=false;
@@ -204,7 +204,7 @@ if('IntersectionObserver' in window){
    const text=failed?'Audio couldn’t load. Tap play to retry or read the transcript.':done?'Call complete. Press play to listen again.':k<0?idle:cues[k][2];
    if(caption.textContent!==text)caption.textContent=text;
    demo.classList.toggle('started',started&&!done);
-   demo.classList.toggle('confirmed',started&&time>=20.65&&!failed);
+   demo.classList.toggle('confirmed',started&&time>=23.44&&!failed);
  }
  function loop(){
    frame=0;

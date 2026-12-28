@@ -26,3 +26,7 @@ Reviewed December 25, 2026. This is a development preview, not a production depl
 ## Independent review
 
 The separate review could not run because of a usage limit. The checks above were performed by the implementing assistant; no independent pass is claimed.
+
+## December 28 voice replacement
+
+Replaced the prior simulation with extracted speech from the two user-supplied recordings. Six speech turns were trimmed and interleaved, loudness balanced, and encoded as a 128 kbps mono MP3 (26.8 seconds). Automatic transcription verified turn order and wording; peak measurement was -2.4 dBFS. Transcript cues and waveform were regenerated. This is still an assembled prerecorded simulation, not proof of a live backend call. Original audio and code remain in backup-before-voice-update-2026-12-28.

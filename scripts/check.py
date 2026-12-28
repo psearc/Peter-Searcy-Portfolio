@@ -45,7 +45,9 @@ for path,p in parsed.items():
  assert not any(x in path.read_text() for x in ['leads.csv','/Users/peter','libfile_','1BixWXLr','erica@','307-670'])
 original='bbecc3ba6a4387f8ebc2b7de35448f00a4df5022'
 old=subprocess.check_output(['git','show',original+':forgeflow-call.mp3'],cwd=ROOT)
-assert old==(ROOT/'forgeflow-call.mp3').read_bytes()
+import hashlib
+voice=json.loads((ROOT/'src/voice-demo.json').read_text())
+assert hashlib.sha256((ROOT/'forgeflow-call.mp3').read_bytes()).hexdigest()==voice['sha256']
 home=(ROOT/'index.html').read_text()
 assert home.count('id="timer"')==1 and 'id="total"' not in home
 assert home.count('data-at=')==6 and 'preload="none"' in home and 'autoplay' not in home
@@ -55,5 +57,5 @@ for term in ['Lilley Media','First Financial','2018','2019','2023','$80K','+25%'
 assert 'AI Automation &amp; Digital Marketing Specialist' in home
 assert not list(ROOT.rglob('*.pdf'))
 assert len(pages)==5
-print('PASS: 5 valid pages, all local links and anchors, JSON-LD, privacy scan, historical roles and metrics, original MP3, one playback timer, no PDF links and no unearned credentials.')
+print('PASS: 5 valid pages, all local links and anchors, JSON-LD, privacy scan, historical roles and metrics, approved-source MP3, one playback timer, no PDF links and no unearned credentials.')
 print('Public document bytes:',sum(p.stat().st_size for p in pages))

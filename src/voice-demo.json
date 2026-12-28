@@ -1,0 +1,46 @@
+{
+  "duration": 26.8,
+  "starts": [
+    0.12,
+    6.16,
+    10.25,
+    14.75,
+    19.33,
+    21.44
+  ],
+  "source_clips": [
+    [
+      "caller",
+      5.14,
+      10.96
+    ],
+    [
+      "agent",
+      7.68,
+      11.55
+    ],
+    [
+      "caller",
+      16.15,
+      20.43
+    ],
+    [
+      "agent",
+      14.27,
+      18.63
+    ],
+    [
+      "caller",
+      23.76,
+      25.65
+    ],
+    [
+      "agent",
+      21.28,
+      26.34
+    ]
+  ],
+  "sha256": "4864e65697096dad6edc51512c6106b3e1c789e4ce6c7dae8fd5e9f672f6d71a",
+  "label": "Prerecorded simulation",
+  "backup_branch": "backup-before-voice-update-2026-12-28"
+}
