@@ -349,3 +349,25 @@ address svg{color:var(--blue)}
 .project-summary p{font:400 16px/1.6 Plex,sans-serif;color:var(--muted);max-width:48ch}
 .project-summary .summary-tools{font-size:14px;line-height:1.5;color:var(--blue);margin-top:15px}
 @media(min-width:800px){.project-summaries{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px;border-bottom:1px solid var(--line)}.project-summary{padding:28px 0;border-bottom:0}.project-summary h3{font-size:25px}}
+
+/* Hey House: one compact feature, one destination. */
+.hey-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;align-items:center;border-top:1px solid var(--line);padding-top:56px;margin-top:56px}
+.featured-label{font-size:13px;color:#b4c5ac;letter-spacing:.07em;margin-bottom:16px}
+.hey-copy h3{font-size:clamp(38px,3.85vw,60px)}
+.hey-copy .job{margin:12px 0 22px;line-height:1.45}
+.hey-copy>p:not([class]){color:var(--muted)}
+.hey-outcome{color:var(--muted);margin:16px 0 22px;font-size:16px}
+.hey-copy .tools{font-size:14px}
+.hey-note{font-size:12px;line-height:1.6;color:#a6b3c5;margin-top:12px;max-width:40ch}
+.hey-preview{margin:0;overflow:hidden;border:1px solid #53604e;border-radius:15px;background:#f6f5ed;color:#273e33;min-width:0}
+.hey-preview-image{position:relative;height:230px;overflow:hidden;background:#273e33}
+.hey-preview-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.hey-preview-image:after{content:"";position:absolute;inset:0;background:linear-gradient(#10291f80,transparent 65%)}
+.hey-wordmark{position:absolute;top:20px;left:25px;color:#fff;font-size:25px;font-weight:600;letter-spacing:-.06em;z-index:1}
+.hey-sample{position:absolute;bottom:16px;left:25px;font-size:12px;color:white;background:#20382fe6;padding:4px 10px;border-radius:3px}
+.hey-answer{padding:24px 26px 0;font-size:16px;line-height:1.6}
+.hey-question{font-family:Georgia,serif;font-size:23px;line-height:1.3;color:#65714f;margin-bottom:12px;font-style:italic}
+.hey-source{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #d4d9c9;padding-top:15px;margin-top:20px;font-size:11px;color:#536449;flex-wrap:wrap}
+.hey-preview figcaption{padding:16px 26px 23px;font-size:12px;color:#6e785f}
+@media(max-width:800px){.hey-feature{grid-template-columns:1fr;gap:28px;margin-top:42px;padding-top:38px}.hey-copy .job{font-size:16px}.hey-outcome{font-size:16px}.hey-preview-image{height:220px}.hey-copy .link{min-height:44px}.hey-copy h3{font-size:40px}}
+@media(max-width:400px){.hey-preview-image{height:185px}.hey-answer{padding:20px 20px 0}.hey-preview figcaption{padding-inline:20px}.hey-question{font-size:21px}.hey-source{font-size:11px}.hey-wordmark{left:20px}.hey-sample{left:20px}}
