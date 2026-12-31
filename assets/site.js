@@ -245,3 +245,45 @@ if('IntersectionObserver' in window){
  sync();
 })();
 
+
+// Native modal dialogs keep project depth off the main page.
+for(const dialog of all('.build-dialog')){
+ let trigger=null,scrollPosition=0,bodyStyle='';
+ const tabs=Array.from(dialog.querySelectorAll('[role="tab"]'));
+ function selectTab(tab){
+  tabs.forEach(item=>{
+   const selected=item===tab;
+   item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;
+   document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;
+  });
+  dialog.querySelector('.build-body').scrollTop=0;
+ }
+ for(const tab of tabs){
+  tab.addEventListener('click',()=>selectTab(tab));
+  tab.addEventListener('keydown',event=>{
+   let next=tabs.indexOf(tab);
+   if(event.key==='ArrowRight')next=(next+1)%tabs.length;
+   else if(event.key==='ArrowLeft')next=(next+tabs.length-1)%tabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=tabs.length-1;
+   else return;
+   event.preventDefault();selectTab(tabs[next]);tabs[next].focus();
+  });
+ }
+ const opener=document.querySelector('[data-build="'+dialog.id+'"]');
+ opener.addEventListener('click',()=>{
+  trigger=opener;scrollPosition=window.scrollY;bodyStyle=document.body.getAttribute('style')||'';
+  selectTab(tabs[0]);
+  document.body.style.cssText+=';position:fixed;top:-'+scrollPosition+'px;width:100%;overflow:hidden';
+  dialog.showModal();dialog.querySelector('.build-close').focus();
+ });
+ dialog.querySelector('.build-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
+ dialog.addEventListener('close',()=>{
+  document.body.setAttribute('style',bodyStyle);
+  const previous=document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,scrollPosition);
+  if(trigger)trigger.focus({preventScroll:true});
+  document.documentElement.style.scrollBehavior=previous;
+ });
+}

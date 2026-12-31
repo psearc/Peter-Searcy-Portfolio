@@ -76,18 +76,10 @@
   <p class="job">AI Voice &amp; SMS Receptionist for HVAC Businesses</p>
   <p>I designed the voice experience and built n8n workflows that connect HVAC service requests with scheduling, customer records and staff handoffs. Try the interactive workflow or listen to the sample call.</p>
   <div class="technical">
-  <details class="project-details build-evidence"><summary>Build decisions &amp; verified checks <svg aria-hidden="true"><use href="#down"/></svg></summary>
-   <dl class="evidence-facts">
-    <div><dt>My contribution</dt><dd>Conversation design, tool orchestration and calendar/CRM workflows, developed with AI-assisted tools.</dd></div>
-    <div><dt>Key decision</dt><dd>Separate availability, booking, changes and cancellation into distinct tools. In the public demo, urgent requests go to staff review instead of receiving an appointment promise.</dd></div>
-    <div><dt>Implementation evidence</dt><dd>11 workflow exports reviewed: MCP tools, Google Calendar operations, Google Sheets records, email and Telegram notifications.</dd></div>
-    <div><dt>Verified checks</dt><dd>8 local demo assertions pass: service routing, input validation, invalid-slot rejection, sample booking and urgent handoff.</dd></div>
-    <div><dt>Demo scope</dt><dd>The recording is prerecorded. The interactive site runs local rules with sample availability; these checks do not verify live calls, bookings or message delivery.</dd></div>
-   </dl>
-  </details>
+
   <h4 class="stack">Technology stack</h4>
   <p class="tools">Vapi · n8n · Google Calendar · Google Sheets · MCP · Webhooks &amp; APIs</p>
-  <a class="link" href="https://forgeflow-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try ForgeFlow <svg><use href="#arrow"/></svg></a>
+  <div class="project-actions"><a class="link" href="https://forgeflow-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try ForgeFlow <svg><use href="#arrow"/></svg></a><button class="build-trigger" type="button" data-build="forgeflow-build" aria-haspopup="dialog">Inside the build <span aria-hidden="true">↗</span></button></div>
   </div>
   </div>
   <div class="demo" id="voice-demo" role="group" aria-label="ForgeFlow simulated call">
@@ -113,10 +105,7 @@
    <div class="booking"><div class="pending"><span>Service visit</span><span>Pending</span></div><div class="book"><svg aria-hidden="true"><use href="#check"/></svg><span>Today at 2:15 PM</span> <strong>Simulated booking</strong></div></div>
   </div>
  </div>
- <details class="workflow-overview"><summary>How the connected workflow fits together <svg aria-hidden="true"><use href="#down"/></svg></summary>
-  <p>Service request → qualification → availability check → appointment action → customer record and notifications. Urgent requests have a separate staff-alert path.</p>
-  <p class="workflow-caption">This describes the connected workflow design. The public demos use prerecorded audio and sample data.</p>
- </details>
+
  <section class="hey-feature" aria-labelledby="hey-house-title">
   <div class="hey-copy">
    <p class="featured-label">Featured project · Real estate</p>
@@ -124,17 +113,9 @@
    <p class="job">Property Q&amp;A &amp; Agent Handoff Assistant</p>
    <p>I built Hey House for a real estate client to give buyers answers from agent-approved listing facts. Each answer carries its source; conflicting details stay withheld until reviewed.</p>
    <p class="hey-outcome">I built the document review flow, answer controls, buyer interface and Follow Up Boss integration. The agent approves the knowledge before it can be used.</p>
-   <details class="project-details build-evidence hey-evidence"><summary>Build decisions &amp; verified checks <svg aria-hidden="true"><use href="#down"/></svg></summary>
-    <dl class="evidence-facts">
-     <div><dt>Key decision</dt><dd>The AI selects approved fact IDs. The application returns stored wording and sources, keeping answer selection separate from answer writing.</dd></div>
-     <div><dt>Conflicting information</dt><dd>Conflicting facts stay withheld until reviewed. Publication requires seller permission and an approved fact.</dd></div>
-     <div><dt>Verified checks</dt><dd>26 offline tests pass, covering draft exclusion, conflict resolution, consent validation, CRM deduplication, rate limits and budget controls.</dd></div>
-     <div><dt>Test scope</dt><dd>The suite uses mocked AI and CRM responses and an email outbox. It validates application behavior without sending client messages.</dd></div>
-     <div><dt>Public demo</dt><dd>Fictional listing facts and local matching demonstrate sourced answers and agent handoffs. No live AI call or CRM update is made.</dd></div>
-    </dl>
-   </details>
+
    <p class="tools">Claude API · JavaScript · Netlify Functions · Follow Up Boss</p>
-   <a class="link" href="https://hey-house-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try Hey House <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <div class="project-actions"><a class="link" href="https://hey-house-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try Hey House <svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="build-trigger" type="button" data-build="hey-house-build" aria-haspopup="dialog">Inside the build <span aria-hidden="true">↗</span></button></div>
    <p class="hey-note">Interactive sample listing · Sourced answers &amp; agent handoff preview</p>
   </div>
   <figure class="hey-preview">
@@ -220,6 +201,16 @@
  <div class="base"><span>New Jersey · Eastern Time · Authorized to work in the US</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></div>
 </div>
 </footer>
+<dialog class="build-dialog" id="forgeflow-build" aria-labelledby="forgeflow-build-title">
+ <div class="build-shell"><div class="build-heading"><div><p class="build-eyebrow">Inside the build</p><h2 id="forgeflow-build-title">ForgeFlow</h2></div><button class="build-close" type="button" aria-label="Close ForgeFlow details">✕</button></div>
+ <div class="build-tabs" role="tablist" aria-label="ForgeFlow build details"><button type="button" role="tab" id="forgeflow-tab-0" aria-controls="forgeflow-panel-0" aria-selected="true" tabindex="0">My contribution</button><button type="button" role="tab" id="forgeflow-tab-1" aria-controls="forgeflow-panel-1" aria-selected="false" tabindex="-1">How it works</button><button type="button" role="tab" id="forgeflow-tab-2" aria-controls="forgeflow-panel-2" aria-selected="false" tabindex="-1">Validation</button></div>
+ <div class="build-body"><section role="tabpanel" id="forgeflow-panel-0" aria-labelledby="forgeflow-tab-0" tabindex="0" ><dl class="build-facts"><div><dt>My contribution</dt><dd>Conversation design, tool orchestration and calendar/CRM workflows, developed with AI-assisted tools.</dd></div></dl></section><section role="tabpanel" id="forgeflow-panel-1" aria-labelledby="forgeflow-tab-1" tabindex="0" hidden><dl class="build-facts"><div><dt>Key decision</dt><dd>Separate availability, booking, changes and cancellation into distinct tools. In the public demo, urgent requests go to staff review instead of receiving an appointment promise.</dd></div><div><dt>Implementation evidence</dt><dd>11 workflow exports reviewed: MCP tools, Google Calendar operations, Google Sheets records, email and Telegram notifications.</dd></div><div><dt>Connected workflow</dt><dd>Service request → qualification → availability check → appointment action → customer record and notifications. Urgent requests have a separate staff-alert path.</dd></div><div><dt>Demonstration</dt><dd>This describes the connected workflow design. The public demos use prerecorded audio and sample data.</dd></div></dl></section><section role="tabpanel" id="forgeflow-panel-2" aria-labelledby="forgeflow-tab-2" tabindex="0" hidden><dl class="build-facts"><div><dt>Verified checks</dt><dd>8 local demo assertions pass: service routing, input validation, invalid-slot rejection, sample booking and urgent handoff.</dd></div><div><dt>Demo scope</dt><dd>The recording is prerecorded. The interactive site runs local rules with sample availability; these checks do not verify live calls, bookings or message delivery.</dd></div></dl></section></div><div class="build-footer">Design decisions. Implementation. Verified checks.</div></div>
+</dialog>
+<dialog class="build-dialog" id="hey-house-build" aria-labelledby="hey-house-build-title">
+ <div class="build-shell"><div class="build-heading"><div><p class="build-eyebrow">Inside the build</p><h2 id="hey-house-build-title">Hey House</h2></div><button class="build-close" type="button" aria-label="Close Hey House details">✕</button></div>
+ <div class="build-tabs" role="tablist" aria-label="Hey House build details"><button type="button" role="tab" id="hey-house-tab-0" aria-controls="hey-house-panel-0" aria-selected="true" tabindex="0">My contribution</button><button type="button" role="tab" id="hey-house-tab-1" aria-controls="hey-house-panel-1" aria-selected="false" tabindex="-1">How it works</button><button type="button" role="tab" id="hey-house-tab-2" aria-controls="hey-house-panel-2" aria-selected="false" tabindex="-1">Validation</button></div>
+ <div class="build-body"><section role="tabpanel" id="hey-house-panel-0" aria-labelledby="hey-house-tab-0" tabindex="0" ><dl class="build-facts"><div><dt>My contribution</dt><dd>I built the document review flow, answer controls, buyer interface and Follow Up Boss integration for a real estate client.</dd></div></dl></section><section role="tabpanel" id="hey-house-panel-1" aria-labelledby="hey-house-tab-1" tabindex="0" hidden><dl class="build-facts"><div><dt>Key decision</dt><dd>The AI selects approved fact IDs. The application returns stored wording and sources, keeping answer selection separate from answer writing.</dd></div><div><dt>Conflicting information</dt><dd>Conflicting facts stay withheld until reviewed. Publication requires seller permission and an approved fact.</dd></div></dl></section><section role="tabpanel" id="hey-house-panel-2" aria-labelledby="hey-house-tab-2" tabindex="0" hidden><dl class="build-facts"><div><dt>Verified checks</dt><dd>26 offline tests pass, covering draft exclusion, conflict resolution, consent validation, CRM deduplication, rate limits and budget controls.</dd></div><div><dt>Test scope</dt><dd>The suite uses mocked AI and CRM responses and an email outbox. It validates application behavior without sending client messages.</dd></div><div><dt>Public demo</dt><dd>Fictional listing facts and local matching demonstrate sourced answers and agent handoffs. No live AI call or CRM update is made.</dd></div></dl></section></div><div class="build-footer">Design decisions. Implementation. Verified checks.</div></div>
+</dialog>
 <script src="./assets/site.js" defer></script>
 </body>
 </html>
