@@ -59,21 +59,20 @@
   <div class="story">
   <h3>ForgeFlow</h3>
   <p class="job">AI Voice &amp; SMS Receptionist for HVAC Businesses</p>
-  <p>I designed ForgeFlow to connect an HVAC service call with qualification, scheduling and follow-up. Listen to the simulated conversation, then explore the architecture and integration design.</p>
+  <p>I designed the voice experience and built n8n workflows that connect HVAC service requests with scheduling, customer records and staff handoffs. Try the interactive workflow or listen to the sample call.</p>
   <div class="technical">
-  <details class="project-details"><summary>Explore the integration design <svg aria-hidden="true"><use href="#down"/></svg></summary>
-  <ul>
-  <li><strong>Conversational AI</strong>. Developed a natural sounding AI voice agent capable of understanding customer needs, qualifying service requests and handling incoming calls.</li>
-  <li><strong>Intelligent Scheduling</strong>. Integrated Google Calendar to check real-time availability, book appointments, reschedule visits and process cancellations.</li>
-  <li><strong>Emergency Detection</strong>. Implemented logic to identify urgent HVAC situations and immediately notify the appropriate technician.</li>
-  <li><strong>SMS Automation</strong>. Automated appointment confirmations, scheduling updates and customer follow-ups.</li>
-  <li><strong>CRM Integration</strong>. Connected customer records, call details and booking information through APIs, webhooks and custom MCP servers.</li>
-  </ul>
+  <details class="project-details build-evidence"><summary>Build decisions &amp; verified checks <svg aria-hidden="true"><use href="#down"/></svg></summary>
+   <dl class="evidence-facts">
+    <div><dt>My contribution</dt><dd>Conversation design, tool orchestration and calendar/CRM workflows, developed with AI-assisted tools.</dd></div>
+    <div><dt>Key decision</dt><dd>Separate availability, booking, changes and cancellation into distinct tools. In the public demo, urgent requests go to staff review instead of receiving an appointment promise.</dd></div>
+    <div><dt>Implementation evidence</dt><dd>11 workflow exports reviewed: MCP tools, Google Calendar operations, Google Sheets records, email and Telegram notifications.</dd></div>
+    <div><dt>Verified checks</dt><dd>8 local demo assertions pass: service routing, input validation, invalid-slot rejection, sample booking and urgent handoff.</dd></div>
+    <div><dt>Demo scope</dt><dd>The recording is prerecorded. The interactive site runs local rules with sample availability; these checks do not verify live calls, bookings or message delivery.</dd></div>
+   </dl>
   </details>
   <h4 class="stack">Technology stack</h4>
-  <p class="tools">Vapi.ai · n8n · ElevenLabs · Twilio SMS · Google Calendar · MCP Servers · Webhooks &amp; APIs</p>
-  <a class="link" href="./projects/forgeflow/">Read the ForgeFlow case study <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  <a class="link secondary-link" href="https://forgeflow-peter-searcy.searc7.chatgpt.site/" target="_blank" rel="noopener">Explore ForgeFlow <svg><use href="#arrow"/></svg></a>
+  <p class="tools">Vapi · n8n · Google Calendar · Google Sheets · MCP · Webhooks &amp; APIs</p>
+  <a class="link" href="https://forgeflow-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try ForgeFlow <svg><use href="#arrow"/></svg></a>
   </div>
   </div>
   <div class="demo" id="voice-demo" role="group" aria-label="ForgeFlow simulated call">
@@ -99,23 +98,28 @@
    <div class="booking"><div class="pending"><span>Service visit</span><span>Pending</span></div><div class="book"><svg aria-hidden="true"><use href="#check"/></svg><span>Today at 2:15 PM</span> <strong>Simulated booking</strong></div></div>
   </div>
  </div>
- <ol class="stages">
- <li><h4>Answer</h4>The voice agent receives the service request.</li>
- <li><h4>Qualify</h4>The conversation gathers service details and urgency.</li>
- <li><h4>Check openings</h4>Connected tools look up calendar availability.</li>
- <li><h4>Book the job</h4>The intended workflow confirms the visit and sends an SMS.</li>
- <li><h4>Sync the CRM</h4>The intended workflow records the booking and next steps.</li>
- </ol>
- <p class="workflow-caption">The stages illustrate the intended workflow. This public demonstration plays prerecorded audio.</p>
+ <details class="workflow-overview"><summary>How the connected workflow fits together <svg aria-hidden="true"><use href="#down"/></svg></summary>
+  <p>Service request → qualification → availability check → appointment action → customer record and notifications. Urgent requests have a separate staff-alert path.</p>
+  <p class="workflow-caption">This describes the connected workflow design. The public demos use prerecorded audio and sample data.</p>
+ </details>
  <section class="hey-feature" aria-labelledby="hey-house-title">
   <div class="hey-copy">
    <p class="featured-label">Featured project · Real estate</p>
    <h3 id="hey-house-title">Hey House</h3>
    <p class="job">Property Q&amp;A &amp; Agent Handoff Assistant</p>
    <p>I built Hey House for a real estate client to give buyers answers from agent-approved listing facts. Each answer carries its source; conflicting details stay withheld until reviewed.</p>
-   <p class="hey-outcome">My work spans document review, answer controls, a buyer-facing assistant and Follow Up Boss integration code.</p>
+   <p class="hey-outcome">I built the document review flow, answer controls, buyer interface and Follow Up Boss integration. The agent approves the knowledge before it can be used.</p>
+   <details class="project-details build-evidence hey-evidence"><summary>Build decisions &amp; verified checks <svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <dl class="evidence-facts">
+     <div><dt>Key decision</dt><dd>The AI selects approved fact IDs. The application returns stored wording and sources, keeping answer selection separate from answer writing.</dd></div>
+     <div><dt>Conflicting information</dt><dd>Conflicting facts stay withheld until reviewed. Publication requires seller permission and an approved fact.</dd></div>
+     <div><dt>Verified checks</dt><dd>26 offline tests pass, covering draft exclusion, conflict resolution, consent validation, CRM deduplication, rate limits and budget controls.</dd></div>
+     <div><dt>Test scope</dt><dd>The suite uses mocked AI and CRM responses and an email outbox. It validates application behavior without sending client messages.</dd></div>
+     <div><dt>Public demo</dt><dd>Fictional listing facts and local matching demonstrate sourced answers and agent handoffs. No live AI call or CRM update is made.</dd></div>
+    </dl>
+   </details>
    <p class="tools">Claude API · JavaScript · Netlify Functions · Follow Up Boss</p>
-   <a class="link" href="https://hey-house-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Explore Hey House <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <a class="link" href="https://hey-house-peter-searcy.searc7.chatgpt.site/#demo" target="_blank" rel="noopener">Try Hey House <svg aria-hidden="true"><use href="#arrow"/></svg></a>
    <p class="hey-note">Interactive sample listing · Sourced answers &amp; agent handoff preview</p>
   </div>
   <figure class="hey-preview">
