@@ -18,7 +18,7 @@
     "validation": "The public player supports play, pause, seeking and replay, plus a readable transcript without starting audio. Browser checks cover the demonstration interface. Live calendar, SMS, CRM and emergency-path tests require private integration access and are not represented as verified results here.",
     "result": "A working public voice demonstration and a documented integration design. No customer conversion rate, production uptime or live-call volume is claimed.",
     "next": "Add redacted workflow exports, tool schemas and a test matrix for calendar conflicts, unavailable slots, invalid contact details and urgent requests. Those integration results remain to be documented.",
-    "links": [["Listen to the simulated call", "../../#voice-demo"], ["Visit ForgeFlow", "https://forgeflowtech.netlify.app/"]]
+    "links": [["Listen to the simulated call", "../../#voice-demo"], ["Visit ForgeFlow", "https://forgeflow-peter-searcy.searc7.chatgpt.site/"]]
   },
   {
     "slug": "multi-agent-system",
